@@ -5,6 +5,7 @@ import { TelemetryBox } from "@/components/TelemetryBox";
 import { DataTable } from "@/components/DataTable";
 import { fmtINR, fmtINRShort } from "./OverviewPage";
 import { actionFor } from "@/lib/segments";
+import { SegmentPredictor } from "@/components/SegmentPredictor";
 
 export const PALETTE = ["#1D4ED8", "#0F766E", "#B45309", "#9333EA", "#DC2626", "#0891B2", "#65A30D", "#475569"];
 
@@ -68,6 +69,7 @@ export function SegmentsPage() {
           ]} />
         </Panel>
       </div>
+      <SegmentPredictor />
     </Layout>
   );
 }
