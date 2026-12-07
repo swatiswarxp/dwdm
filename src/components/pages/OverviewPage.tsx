@@ -20,7 +20,7 @@ export function OverviewPage() {
   return (
     <Layout>
       <PageHeader title="Overview" subtitle="Snapshot of customer value and basket behaviour">
-        <button onClick={() => downloadCSV("retailiq_segments.csv", kmeans.customers.map(({ z: _z, ...c }) => c))} className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground"><Download className="h-4 w-4" />Export segments CSV</button>
+        <button onClick={() => downloadCSV("CartLens_segments.csv", kmeans.customers.map(({ z: _z, ...c }) => c))} className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground"><Download className="h-4 w-4" />Export segments CSV</button>
       </PageHeader>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard label="Customers" value={customers.length.toLocaleString("en-IN")} hint={`${kmeans.k} segments`} icon={Users} />

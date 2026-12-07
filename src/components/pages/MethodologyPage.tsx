@@ -6,7 +6,7 @@ const F = ({ children }: { children: ReactNode }) => <div className="my-2 rounde
 export function MethodologyPage() {
   return (
     <Layout>
-      <PageHeader title="Methodology" subtitle="How RetailIQ computes segments and rules" />
+      <PageHeader title="Methodology" subtitle="How CartLens computes segments and rules" />
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="1 · RFM + K-Means">
           <p className="text-sm text-muted-foreground">Each customer is described by Recency (days since last purchase), Frequency (orders) and Monetary (spend). Features are z-scored so no unit dominates, centroids are seeded with K-Means++, and points are reassigned until centroids move less than 1e-4.</p>

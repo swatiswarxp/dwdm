@@ -73,3 +73,40 @@ export function elbow(data: CustomerRecord[], from = 2, to = 8) {
   const X = standardize(data);
   return Array.from({ length: to - from + 1 }, (_, i) => from + i).filter((k) => k <= data.length).map((k) => ({ k, wcss: Math.round(core(X, k).wcss * 10) / 10 }));
 }
+
+/** Silhouette score for one clustering. Range -1 to 1, higher = better separated clusters. */
+function silhouette(X: V[], assign: number[], k: number): number {
+  const step = Math.max(1, Math.floor(X.length / 1000)); // check every nth customer so big data stays fast
+  let total = 0;
+  let counted = 0;
+  for (let i = 0; i < X.length; i += step) {
+    // Add up the distance from customer i to every other customer, grouped by cluster
+    const sums = new Array<number>(k).fill(0);
+    const counts = new Array<number>(k).fill(0);
+    for (let j = 0; j < X.length; j++) {
+      if (i === j) continue;
+      const c = assign[j]!;
+      sums[c] = sums[c]! + Math.sqrt(d2(X[i]!, X[j]!));
+      counts[c] = counts[c]! + 1;
+    }
+    const own = assign[i]!;
+    counted++;
+    if (counts[own] === 0) continue; // alone in its cluster, score is 0
+    const a = sums[own]! / counts[own]!; // average distance to its own cluster
+    let b = Infinity; // average distance to the nearest OTHER cluster
+    for (let c = 0; c < k; c++) {
+      if (c !== own && counts[c]! > 0) b = Math.min(b, sums[c]! / counts[c]!);
+    }
+    if (b === Infinity) continue;
+    total += (b - a) / Math.max(a, b);
+  }
+  return total / (counted || 1);
+}
+
+/** Silhouette score for each k from 2 to 8 (used for the bar chart). */
+export function silhouetteScores(data: CustomerRecord[], from = 2, to = 8) {
+  const X = standardize(data);
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i)
+    .filter((k) => k < data.length)
+    .map((k) => ({ k, silhouette: Math.round(silhouette(X, core(X, k).assign, k) * 1000) / 1000 }));
+}

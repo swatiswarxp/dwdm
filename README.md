@@ -1,6 +1,6 @@
 # Basketwise Customer Insights
 
-RetailIQ is a retail analytics app for customer segmentation and market basket analysis. It is built with React, TypeScript, Tailwind CSS and Recharts.
+CartLens is a retail analytics app for customer segmentation and market basket analysis. It is built with React, TypeScript, Tailwind CSS and Recharts.
 
 ## Features
 

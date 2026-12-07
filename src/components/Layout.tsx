@@ -13,8 +13,8 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background text-foreground md:flex">
       <aside className="border-b border-border bg-card md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:border-b-0 md:border-r">
         <div className="px-5 py-5">
-          <div className="font-mono text-lg font-semibold tracking-tight">Retail<span className="text-primary">IQ</span></div>
-          <div className="text-xs text-muted-foreground">Customer & basket lab</div>
+          <div className="font-mono text-lg font-semibold tracking-tight">Cart<span className="text-primary">Lens</span></div>
+          <div className="text-xs text-muted-foreground">Segmentation & basket mining</div>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
           {NAV.map(({ to, label, icon: Icon }) => (

@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import type { AssociationRule, CustomerRecord, DatasetSource, KMeansResult, MiningResult, TransactionRecord } from "@/types/retail";
 import { generateCustomers, generateTransactions, MINI_CUSTOMERS, MINI_TRANSACTIONS } from "@/lib/data";
-import { elbow, runKMeans } from "@/lib/kmeans";
+import { elbow, runKMeans, silhouetteScores } from "@/lib/kmeans";
 import { fpGrowth } from "@/lib/fpgrowth";
 import { apriori } from "@/lib/apriori";
 import { generateRules } from "@/lib/rules";
@@ -13,7 +13,7 @@ interface Ctx {
   loadMini: () => void; reset: () => void;
   k: number; setK: (k: number) => void; minSupport: number; setMinSupport: (v: number) => void; minConfidence: number; setMinConfidence: (v: number) => void;
   algo: Algo; setAlgo: (a: Algo) => void;
-  kmeans: KMeansResult; elbowData: { k: number; wcss: number }[]; mining: MiningResult; comparison: MiningResult | null; rules: AssociationRule[];
+  kmeans: KMeansResult; elbowData: { k: number; wcss: number }[]; silhouetteData: { k: number; silhouette: number }[]; mining: MiningResult; comparison: MiningResult | null; rules: AssociationRule[];
 }
 const RetailContext = createContext<Ctx | null>(null);
 const GEN_C = generateCustomers(); const GEN_T = generateTransactions();
@@ -25,6 +25,7 @@ export function RetailProvider({ children }: { children: ReactNode }) {
   const [algo, setAlgo] = useState<Algo>("fpgrowth");
   const kmeans = useMemo(() => runKMeans(customers, k), [customers, k]);
   const elbowData = useMemo(() => elbow(customers), [customers]);
+  const silhouetteData = useMemo(() => silhouetteScores(customers), [customers]);
   const mining = useMemo(() => (algo === "apriori" ? apriori : fpGrowth)(transactions, minSupport), [transactions, minSupport, algo]);
   const comparison = useMemo(() => (algo === "compare" ? apriori(transactions, minSupport) : null), [transactions, minSupport, algo]);
   const rules = useMemo(() => generateRules(mining.itemsets, minConfidence), [mining, minConfidence]);
@@ -33,7 +34,7 @@ export function RetailProvider({ children }: { children: ReactNode }) {
     setCustomers: (d, s) => { setC(d); setCS(s); }, setTransactions: (d, s) => { setT(d); setTS(s); },
     loadMini: () => { setC(MINI_CUSTOMERS); setCS("mini"); setT(MINI_TRANSACTIONS); setTS("mini"); setK(3); setMinSupport(0.2); },
     reset: () => { setC(GEN_C); setCS("generated"); setT(GEN_T); setTS("generated"); setK(4); setMinSupport(0.03); setMinConfidence(0.4); },
-    k, setK, minSupport, setMinSupport, minConfidence, setMinConfidence, algo, setAlgo, kmeans, elbowData, mining, comparison, rules,
+    k, setK, minSupport, setMinSupport, minConfidence, setMinConfidence, algo, setAlgo, kmeans, elbowData, silhouetteData, mining, comparison, rules,
   };
   return <RetailContext.Provider value={value}>{children}</RetailContext.Provider>;
 }
